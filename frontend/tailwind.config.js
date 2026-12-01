@@ -9,6 +9,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        display: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+        num: ['Inter', '"Noto Sans Devanagari"', 'sans-serif'],
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
@@ -38,9 +42,16 @@ module.exports = {
           foreground: 'hsl(var(--muted-foreground))'
         },
         accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))'
+          DEFAULT: 'var(--accent)',
+          foreground: 'var(--accent-ink)'
         },
+        canvas: 'var(--canvas)',
+        surface: 'var(--surface)',
+        surface2: 'var(--surface2)',
+        line: 'var(--line)',
+        ink: 'var(--ink)',
+        mute: 'var(--mute)',
+        soft: 'var(--accent-soft)',
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
           foreground: 'hsl(var(--destructive-foreground))'

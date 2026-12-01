@@ -1,56 +1,51 @@
 import { useEffect } from "react";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { Toaster } from "@/components/ui/sonner";
+import { PrefsProvider } from "@/context/Prefs";
+import { Navbar, MobileBar } from "@/components/site/Navbar";
+import { Hero } from "@/components/site/Hero";
+import { EcosystemStrip, Marquee } from "@/components/site/Ecosystem";
+import { CalculatorStudio } from "@/components/site/CalculatorStudio";
+import { WhyBento } from "@/components/site/WhyBento";
+import { RiskProfiler } from "@/components/site/RiskProfiler";
+import { LearnCompare } from "@/components/site/LearnCompare";
+import { Faqs } from "@/components/site/Faqs";
+import { FinalCta } from "@/components/site/FinalCta";
+import { Footer } from "@/components/site/Footer";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
+const useLenis = () => {
   useEffect(() => {
-    helloWorldApi();
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    window.__lenis = lenis;
+    let id = requestAnimationFrame(function raf(t) { lenis.raf(t); id = requestAnimationFrame(raf); });
+    return () => { cancelAnimationFrame(id); lenis.destroy(); window.__lenis = null; };
   }, []);
-
-  return (
-    // The marker attribute below lets the platform probe detect the stock splash — remove it with this page
-    <div data-emergent-splash>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
 };
 
 function App() {
+  useLenis();
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <PrefsProvider>
+      <div className="App grain bg-canvas text-ink">
+        <Navbar />
+        <main>
+          <Hero />
+          <EcosystemStrip />
+          <Marquee />
+          <CalculatorStudio />
+          <WhyBento />
+          <RiskProfiler />
+          <LearnCompare />
+          <Faqs />
+          <FinalCta />
+        </main>
+        <Footer />
+        <MobileBar />
+        <Toaster position="bottom-center" />
+      </div>
+    </PrefsProvider>
   );
 }
 
