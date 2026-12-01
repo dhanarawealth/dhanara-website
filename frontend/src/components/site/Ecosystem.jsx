@@ -1,5 +1,6 @@
-import { BadgeCheck, Workflow, Database, Landmark, Asterisk } from "lucide-react";
+import { BadgeCheck, Workflow, Database, Landmark, Asterisk, Compass, MessageCircle, ArrowRight } from "lucide-react";
 import { usePrefs } from "@/context/Prefs";
+import { WA_START, goTo } from "@/lib/links";
 import { Reveal } from "./Reveal";
 
 const ICONS = [BadgeCheck, Workflow, Database, Landmark];
@@ -18,6 +19,35 @@ export const EcosystemStrip = () => {
             </div>
           );
         })}
+      </Reveal>
+    </section>
+  );
+};
+
+export const GuideBanner = () => {
+  const { t } = usePrefs();
+  return (
+    <section data-testid="guide-banner" className="pt-12 sm:pt-16">
+      <Reveal className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="card rounded-[24px] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-8 overflow-hidden">
+          <div className="flex items-start gap-4 flex-1 min-w-0">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-soft text-accent"><Compass size={20} /></span>
+            <div className="min-w-0">
+              <h3 data-testid="guide-banner-title" className="font-display font-bold text-lg sm:text-xl text-ink leading-snug">{t("gb_title")}</h3>
+              <p className="mt-1 text-sm text-mute">{t("gb_sub")}</p>
+            </div>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <button onClick={() => goTo("risk-profiler")} data-testid="guide-banner-quiz-btn"
+              className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-bold text-accent-foreground whitespace-nowrap hover:brightness-110 active:scale-[0.98] transition-[filter,transform] duration-200">
+              {t("gb_quiz")} <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+            </button>
+            <a href={WA_START} target="_blank" rel="noopener noreferrer" data-testid="guide-banner-whatsapp-btn"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-line bg-surface px-5 text-sm font-bold text-ink whitespace-nowrap hover:border-accent hover:text-accent transition-colors duration-200">
+              <MessageCircle size={16} /> {t("ask_wa")}
+            </a>
+          </div>
+        </div>
       </Reveal>
     </section>
   );

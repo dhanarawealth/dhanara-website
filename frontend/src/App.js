@@ -6,7 +6,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { PrefsProvider } from "@/context/Prefs";
 import { Navbar, MobileBar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
-import { EcosystemStrip, Marquee } from "@/components/site/Ecosystem";
+import { EcosystemStrip, GuideBanner, Marquee } from "@/components/site/Ecosystem";
 import { CalculatorStudio } from "@/components/site/CalculatorStudio";
 import { WhyBento } from "@/components/site/WhyBento";
 import { RiskProfiler } from "@/components/site/RiskProfiler";
@@ -33,6 +33,7 @@ function App() {
         <main>
           <Hero />
           <EcosystemStrip />
+          <GuideBanner />
           <Marquee />
           <CalculatorStudio />
           <WhyBento />
