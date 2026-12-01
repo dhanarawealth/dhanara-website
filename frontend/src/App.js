@@ -14,6 +14,7 @@ import { LearnCompare } from "@/components/site/LearnCompare";
 import { Faqs } from "@/components/site/Faqs";
 import { FinalCta } from "@/components/site/FinalCta";
 import { Footer } from "@/components/site/Footer";
+import { WordmarkFilters } from "@/components/site/Logo";
 
 const useLenis = () => {
   useEffect(() => {
@@ -29,6 +30,7 @@ function App() {
   return (
     <PrefsProvider>
       <div className="App grain bg-canvas text-ink">
+        <WordmarkFilters />
         <Navbar />
         <main>
           <Hero />

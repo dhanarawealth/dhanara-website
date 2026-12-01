@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { LogoMark, Wordmark } from "./Logo";
+import { LogoMark, Wordmark, WordmarkFilters } from "./Logo";
 
 const J = '"Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif';
 const I = 'Inter, "Noto Sans Devanagari", sans-serif';
@@ -10,6 +10,7 @@ export const ShareCard = forwardRef(({ title, inputs, results }, ref) => {
   return (
     <div style={{ position: "fixed", left: -10000, top: 0, pointerEvents: "none" }} aria-hidden>
       <div ref={ref} data-testid="share-card" style={{ width: 540, height: 675, background: "#090D16", color: "#F8FAFC", fontFamily: J, padding: 36, boxSizing: "border-box", position: "relative", overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <WordmarkFilters />
         <div style={{ position: "absolute", right: -120, top: -120, width: 360, height: 360, borderRadius: "50%", background: "radial-gradient(circle, rgba(16,185,129,0.28), transparent 65%)" }} />
         <div style={{ display: "flex", alignItems: "center", gap: 10, position: "relative" }}>
           <LogoMark size={40} />
